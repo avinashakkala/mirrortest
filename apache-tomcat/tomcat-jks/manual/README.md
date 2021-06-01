@@ -66,19 +66,32 @@ listen 443 ssl;
 server_name demo.ityug.com;
 
 ssl on;
+
 ssl_certificate $cerificate-path
+
 ssl_certificate_key $keyfile-path
 
 location / {
+
 client_max_body_size 1024M;
+
 proxy_pass https://IP_Addr:8443;
+
 proxy_set_header X-Forwarded-Server $host;
+
 proxy_set_header Host $host;
+
 proxy_set_header X-Real-IP $remote_addr;
+
+
 proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+
 proxy_set_header X-Forwarded-Proto $scheme;
+
 proxy_set_header Upgrade $http_upgrade;
+
 proxy_set_header Connection "upgrade";
+
 proxy_read_timeout 1200s;
 
 }
@@ -88,8 +101,11 @@ proxy_read_timeout 1200s;
 
 
 server {
+
 server_name demo.ityug.com;
+
 return 301 https://$host$request_uri;
+
 }
 
 
