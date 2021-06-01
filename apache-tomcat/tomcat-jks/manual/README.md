@@ -1,15 +1,16 @@
 
 
-Redirect HTTP to HTTPS:PORT in Tomcat
+#Redirect HTTP to HTTPS:PORT in Tomcat
 
 Configuring Tomcat for using the keystore file – SSL config
 
-# openssl pkcs12 -export -out ityug.com.pfx -inkey *.ityug.com.key -in *.ityug.com.crt
+Example Syntax: in my example using ityug.com wilcard certificates so we should need to change according to your requirements
+
+openssl pkcs12 -export -out ityug.com.pfx -inkey *.ityug.com.key -in *.ityug.com.crt
 
 
-# keytool -importkeystore -srckeystore ityug.com.pfx -srcstoretype pkcs12 -destkeystore ityug.com.jks -deststoretype JKS
+keytool -importkeystore -srckeystore ityug.com.pfx -srcstoretype pkcs12 -destkeystore ityug.com.jks -deststoretype JKS
 
-### keytool -importkeystore -srckeystore gvirtualclassroom.com.pfx -srcstoretype pkcs12 -destkeystore gvirtualclassroom.com.jks -deststoretype JKS
 
 Open your Tomcat installation directory and open the conf folder. Inside this folder, you will find the server.xml file. Open it.
 
@@ -17,11 +18,11 @@ Add it to look like the following
 
 Add the keystoreFile, keystorePass and changed the protocol declarations.
 
-<Connector port="8443" protocol="HTTP/1.1" SSLEnabled="true"
-maxThreads="150" scheme="https" secure="true"
-keystoreFile="/home/vidyayug/ityug.com.jks" keystorePass="ityug123"
-clientAuth="false" sslProtocol="TLS" sslVerifyClient="optional"
-sslEnabledProtocols="TLSv1.2"/>
+                   <Connector port="8443" protocol="HTTP/1.1" SSLEnabled="true"
+                       maxThreads="150" scheme="https" secure="true"
+                       keystoreFile="/home/admin/ityug.com.jks" keystorePass="ityug123"
+                       clientAuth="false" sslProtocol="TLS" sslVerifyClient="optional"
+                        sslEnabledProtocols="TLSv1.2"/>
 
 Let’s test it!
 Start tomcat service and try to access https://localhost:8443. You will see Tomcat’s local home page.
@@ -33,15 +34,15 @@ Configuring your app to work with SSL (access through https://localhost:8443/you
 
 To force your web application to work with SSL, you simply need to add the following code to your web.xml file (before web-app tag ends):
 
-<security-constraint>
-<web-resource-collection>
-<web-resource-name>securedapp</web-resource-name>
-<url-pattern>/*</url-pattern>
-</web-resource-collection>
-<user-data-constraint>
-<transport-guarantee>CONFIDENTIAL</transport-guarantee>
-</user-data-constraint>
-</security-constraint>
+          <security-constraint>
+          <web-resource-collection>
+          <web-resource-name>securedapp</web-resource-name>
+          <url-pattern>/*</url-pattern>
+          </web-resource-collection>
+          <user-data-constraint>
+          <transport-guarantee>CONFIDENTIAL</transport-guarantee>
+          </user-data-constraint>
+          </security-constraint>
 
 The url pattern is set to /* so any page/resource from your application is secure (it can be only accessed with https). The transport-guarantee tag is set to CONFIDENTIAL to make sure your app will work on SSL.
 
@@ -53,26 +54,15 @@ web.server.protocol=https
 
 Setup SSL on Nginx Tomcat
 
-Need to use our current TLS certificates
 
-openssl pkcs12 -export -out LE-wild.vigilante.io.pfx -inkey LE-wild.vigilante.io.key -in LE-wild.vigilante.io.crt
 
-keytool -importkeystore -srckeystore LE-wild.vigilante.io.pfx -srcstoretype pkcs12 -destkeystore LE-wild.vigilante.io.jks -deststoretype JKS
-
-Need to change in server.xml file
-
-<Connector port="8443" protocol="org.apache.coyote.http11.Http11NioProtocol" maxThreads="150" SSLEnabled="true">
-<SSLHostConfig protocols="TLSv1.1,TLSv1.2">
-<Certificate certificateKeystoreFile="/etc/ssl/LE-wild.vigilante.io.jks" certificateKeystorePassword="ityug123"/>
-</SSLHostConfig>
-</Connector>
 
 Nginx Configuration
 
 server {
 
-# listen 80;
 listen 443 ssl;
+
 server_name demo.ityug.com;
 
 ssl on;
