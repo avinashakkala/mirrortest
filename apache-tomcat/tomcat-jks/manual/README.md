@@ -1,6 +1,6 @@
 
 
-#Redirect HTTP to HTTPS:PORT in Tomcat
+# Redirect HTTP to HTTPS:PORT in Tomcat
 
 Configuring Tomcat for using the keystore file – SSL config
 
@@ -82,6 +82,8 @@ proxy_set_header Connection "upgrade";
 proxy_read_timeout 1200s;
 
 }
+
+
 }
 
 
